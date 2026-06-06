@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MigraineIQ • Reports</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+<body>
+
+  <div class="calm-note">
+    <span>📊</span>
+    <p>Your patterns matter. Review them gently.</p>
+  </div>
+
+  <main class="app-wrap">
+
+    <header class="app-top">
+      <div class="brand-mini">
+        <div class="brand-mark">M</div>
+        <div>
+          <h1>MigraineIQ</h1>
+          <p>Monthly migraine report</p>
+        </div>
+      </div>
+
+      <nav class="top-links">
+        <a href="{{ url_for('log_day') }}">Check-in</a>
+        <a href="{{ url_for('reports_export', year=year, month=month) }}">Export CSV</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="tiny-label">Monthly summary</span>
+        <h2>{{ month_name }}</h2>
+        <p>A simple view of your migraine days, intensity, triggers, and lifestyle patterns.</p>
+      </div>
+    </section>
+
+    <section class="checkin-card">
+
+      <div class="report-stats">
+        <div class="stat-card">
+          <span>Total logs</span>
+          <h3>{{ total_days }}</h3>
+        </div>
+
+        <div class="stat-card">
+          <span>Headache days</span>
+          <h3>{{ headache_days }}</h3>
+        </div>
+
+        <div class="stat-card">
+          <span>Avg intensity</span>
+          <h3>{{ avg_intensity if avg_intensity else "—" }}</h3>
+        </div>
+
+        <div class="stat-card">
+          <span>Avg screen</span>
+          <h3>{{ avg_screen if avg_screen else "—" }}</h3>
+        </div>
+      </div>
+
+      <section class="quick-section">
+        <div class="section-head">
+          <h3>Top triggers</h3>
+          <p>Most repeated triggers this month.</p>
+        </div>
+
+        {% if top_triggers %}
+          <div class="symptom-row">
+            {% for trigger, count in top_triggers %}
+              <span class="symptom selected">{{ trigger }} • {{ count }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty-text">No triggers logged yet.</p>
+        {% endif %}
+      </section>
+
+      <section class="quick-section">
+        <div class="section-head">
+          <h3>Environment averages</h3>
+          <p>Weather and screen-related context.</p>
+        </div>
+
+        <div class="quick-grid">
+          <div class="readonly-box">
+            <label>Average temperature</label>
+            <b>{{ avg_temp if avg_temp else "Unavailable" }}</b>
+          </div>
+
+          <div class="readonly-box">
+            <label>Average AQI</label>
+            <b>{{ avg_aqi if avg_aqi else "Unavailable" }}</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-section">
+        <div class="section-head">
+          <h3>Daily logs</h3>
+          <p>Your saved check-ins.</p>
+        </div>
+
+        {% if logs %}
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Headache</th>
+                  <th>Intensity</th>
+                  <th>Triggers</th>
+                  <th>Weather</th>
+                  <th>AQI</th>
+                  <th>Screen</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for log in logs %}
+                  <tr>
+                    <td>{{ log.log_date }}</td>
+                    <td>{{ "Yes" if log.headache else "No" }}</td>
+                    <td>{{ log.intensity if log.intensity else "—" }}</td>
+                    <td>{{ log.triggers if log.triggers else "—" }}</td>
+                    <td>{{ log.weather if log.weather else "—" }}</td>
+                    <td>{{ log.airq if log.airq else "—" }}</td>
+                    <td>{{ log.screen_time if log.screen_time else "—" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="empty-text">No logs found for this month.</p>
+        {% endif %}
+      </section>
+
+      <div class="result-actions">
+        <a class="main-action link-action" href="{{ url_for('reports_export', year=year, month=month) }}">Download CSV →</a>
+        <a class="secondary-action" href="{{ url_for('log_day') }}">New check-in</a>
+      </div>
+
+    </section>
+
+    <p class="safe-text">⚠️ {{ disclaimer }}</p>
+
+  </main>
+
+</body>
+</html>

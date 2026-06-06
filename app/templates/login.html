@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MigraineIQ • Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+</head>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+<body>
+
+  <main class="login-wrap">
+
+    <section class="login-card">
+
+      <header class="login-header">
+        <div class="brand-mini">
+          <div class="brand-mark logo-img">
+            <img src="{{ url_for('static', filename='favicon.svg') }}" alt="MigraineIQ logo">
+          </div>
+          <div>
+            <h1>MigraineIQ</h1>
+            <p>Gentle migraine tracking</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="login-grid">
+
+        <section class="login-panel">
+          <span class="tiny-label">Welcome back</span>
+          <h2>Log in gently</h2>
+          <p class="login-subtitle">
+            A softer way to track migraine pain, triggers, symptoms, and monthly patterns.
+          </p>
+
+          <div class="notice">
+            ⚠️ This application is for awareness and self-reflection only. It does NOT provide medical diagnosis or treatment.
+          </div>
+
+          <form method="POST" class="login-form">
+            <div class="field">
+              <label>Email</label>
+              <input type="email" name="email" required placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+              <label>Password</label>
+              <input type="password" name="password" required placeholder="Enter password">
+            </div>
+
+            <div class="login-actions">
+              <button class="login-btn" type="submit">Login</button>
+              <a class="secondary-action small-action" href="{{ url_for('signup') }}">Create account</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="login-side">
+
+          <div class="quote-card">
+            <p>“Let’s make this easy on your head.”</p>
+            <span>— your calm companion</span>
+          </div>
+
+          <div class="mini-feature-grid">
+            <div class="mini-feature">
+              <span>🌙</span>
+              <b>Quick check-ins</b>
+              <p>Log only what matters: pain level, location, sleep, stress, screen time, and trigger.</p>
+            </div>
+
+            <div class="mini-feature">
+              <span>🌤️</span>
+              <b>Weather & AQI</b>
+              <p>Connect migraine logs with environmental conditions that may affect symptoms.</p>
+            </div>
+
+            <div class="mini-feature">
+              <span>📊</span>
+              <b>Monthly reports</b>
+              <p>Review headache days, common triggers, and export a simple CSV report.</p>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

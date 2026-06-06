@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MigraineIQ • Insight Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+<body>
+
+  <div class="calm-note">
+    <span>🌙</span>
+    <p>Your check-in is saved. Review gently.</p>
+  </div>
+
+  <main class="app-wrap">
+
+    <header class="app-top">
+      <div class="brand-mini">
+        <div class="brand-mark">M</div>
+        <div>
+          <h1>MigraineIQ</h1>
+          <p>Today’s migraine insight</p>
+        </div>
+      </div>
+
+      <nav class="top-links">
+        <a href="{{ url_for('log_day') }}">New Check-in</a>
+        <a href="{{ url_for('reports') }}">Reports</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="tiny-label">Insight saved</span>
+        <h2>Your migraine summary is ready</h2>
+        <p>This is a supportive pattern insight, not a medical diagnosis.</p>
+      </div>
+    </section>
+
+    <section class="checkin-card result-clean">
+
+      {% if headache and prediction %}
+
+        {% set sev = prediction.prediction|lower %}
+
+        <div class="result-main">
+          <div class="severity-card {% if 'mild' in sev %}mild{% elif 'moderate' in sev %}moderate{% else %}severe{% endif %}">
+            <span>Severity estimate</span>
+            <h2>{{ prediction.prediction }}</h2>
+            <p>
+              Confidence:
+              <b>{{ (prediction.confidence * 100)|round(0) if prediction.confidence else "N/A" }}%</b>
+            </p>
+          </div>
+
+          <div class="doctor-mini">
+            <span class="tiny-label">Doctor-friendly note</span>
+            <p>
+              Logged migraine with
+              <b>{{ intensity if intensity else "unknown" }}/10</b> intensity,
+              <b>{{ screen_time }}</b> hours screen time,
+              and possible triggers:
+              <b>{{ triggers if triggers else "not provided" }}</b>.
+            </p>
+          </div>
+        </div>
+
+        <section class="quick-section">
+          <div class="section-head">
+            <h3>Possible factors</h3>
+            <p>Based on today’s check-in.</p>
+          </div>
+
+          <div class="factor-grid">
+            <div class="factor-card">
+              <span>Sleep</span>
+              <b>Check pattern</b>
+            </div>
+
+            <div class="factor-card">
+              <span>Stress</span>
+              <b>Possible factor</b>
+            </div>
+
+            <div class="factor-card">
+              <span>Screen</span>
+              <b>{{ screen_time }} hr</b>
+            </div>
+
+            <div class="factor-card">
+              <span>AQI</span>
+              <b>{% if airq is not none %}{{ aqi_label }}{% else %}Unavailable{% endif %}</b>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-section">
+          <div class="section-head">
+            <h3>Why this result?</h3>
+            <p>Short explanation from your log.</p>
+          </div>
+
+          <ul class="insight-list-clean">
+            {% for r in prediction.explanation %}
+              <li>{{ r }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+      {% else %}
+
+        <div class="severity-card mild">
+          <span>No headache logged</span>
+          <h2>Calm day saved</h2>
+          <p>Days without migraine are also useful for pattern tracking.</p>
+        </div>
+
+      {% endif %}
+
+      <section class="quick-section">
+        <div class="section-head">
+          <h3>Environment</h3>
+          <p>Auto-detected factors.</p>
+        </div>
+
+        <div class="quick-grid">
+          <div class="field readonly-box">
+            <label>City</label>
+            <b>{{ city }}</b>
+          </div>
+
+          <div class="field readonly-box">
+            <label>Weather</label>
+            <b>{{ weather if weather != "Unavailable" else "Unavailable" }}</b>
+          </div>
+
+          <div class="field readonly-box">
+            <label>Temperature</label>
+            <b>{% if temp is not none %}{{ temp }}°C{% else %}Unavailable{% endif %}</b>
+          </div>
+
+          <div class="field readonly-box">
+            <label>AQI</label>
+            <b>{% if airq is not none %}{{ airq }} ({{ aqi_label }}){% else %}Unavailable{% endif %}</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="safety-box">
+        <h3>When to seek help</h3>
+        <p>
+          Contact a medical professional if your headache is sudden, unusually severe,
+          comes with weakness/confusion, vision loss, fever, stiff neck, or follows head injury.
+        </p>
+      </section>
+
+      <div class="result-actions">
+        <a class="main-action link-action" href="{{ url_for('reports') }}">View monthly report →</a>
+        <a class="secondary-action" href="{{ url_for('log_day') }}">New check-in</a>
+      </div>
+
+    </section>
+
+    <p class="safe-text">⚠️ {{ disclaimer }}</p>
+
+  </main>
+
+</body>
+</html>

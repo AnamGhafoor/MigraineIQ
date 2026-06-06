@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <meta charset="utf-8">
+  <title>MigraineIQ • Calm Check-in</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <div class="calm-note">
+    <span>🌙</span>
+    <p>Small steps. Clear patterns.</p>
+  </div>
+
+  <main class="app-wrap">
+
+    <header class="app-top">
+      <div class="brand-mini">
+        <div class="brand-mark">M</div>
+        <div>
+          <h1>MigraineIQ</h1>
+          <p>Calm migraine companion</p>
+        </div>
+      </div>
+
+      <nav class="top-links">
+        <a href="{{ url_for('reports') }}">Reports</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="tiny-label">Today’s check-in</span>
+        <h2>How is your head feeling?</h2>
+        <p>Answer only what matters right now. You can add extra details later.</p>
+      </div>
+    </section>
+
+    <form method="POST" class="checkin-card">
+
+      <input type="hidden" name="headache" id="headacheField" value="yes">
+      <input type="hidden" name="intensity" id="intensityField" value="5">
+      <input type="hidden" name="symptoms" id="symptomsField" value="">
+
+      <section class="quick-section">
+        <div class="section-head">
+          <h3>Pain level</h3>
+          <p>Choose the closest feeling.</p>
+        </div>
+
+        <div class="pain-picker">
+          <label class="pain-card calm">
+            <input type="radio" name="pain_pick" value="no" data-headache="no" data-intensity="">
+            <span class="pain-orb"></span>
+            <b>No pain</b>
+            <small>Calm day</small>
+          </label>
+
+          <label class="pain-card mild">
+            <input type="radio" name="pain_pick" value="mild" data-headache="yes" data-intensity="2">
+            <span class="pain-orb"></span>
+            <b>Mild</b>
+            <small>Noticeable</small>
+          </label>
+
+          <label class="pain-card moderate">
+            <input type="radio" name="pain_pick" value="moderate" data-headache="yes" data-intensity="5" checked>
+            <span class="pain-orb"></span>
+            <b>Moderate</b>
+            <small>Distracting</small>
+          </label>
+
+          <label class="pain-card severe">
+            <input type="radio" name="pain_pick" value="severe" data-headache="yes" data-intensity="8">
+            <span class="pain-orb"></span>
+            <b>Severe</b>
+            <small>Hard to function</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="quick-section">
+        <div class="section-head">
+          <h3>Quick details</h3>
+          <p>Just the essentials.</p>
+        </div>
+
+        <div class="quick-grid">
+
+          <div class="field">
+            <label>Pain location</label>
+            <select name="pain_location">
+              <option>One side</option>
+              <option>Behind eyes</option>
+              <option>Forehead</option>
+              <option>Both sides</option>
+              <option>Neck area</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Main trigger</label>
+            <select name="main_trigger">
+              <option value="">Not sure</option>
+              <option value="stress">Stress</option>
+              <option value="lack of sleep">Lack of sleep</option>
+              <option value="bright light">Bright light</option>
+              <option value="noise">Noise</option>
+              <option value="weather change">Weather change</option>
+              <option value="dehydration">Dehydration</option>
+              <option value="hormonal">Hormonal</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Sleep</label>
+            <select name="sleep_quality">
+              <option value="poor">Poor</option>
+              <option value="average" selected>Average</option>
+              <option value="good">Good</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Stress</label>
+            <select name="stress_level">
+              <option value="2">Low</option>
+              <option value="5" selected>Medium</option>
+              <option value="8">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Screen time</label>
+            <select name="screen_time_hours">
+              <option value="2">Low</option>
+              <option value="5" selected>Medium</option>
+              <option value="8">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Duration</label>
+            <select name="duration_hours">
+              <option value="1">Less than 1 hour</option>
+              <option value="2" selected>1–3 hours</option>
+              <option value="5">3–6 hours</option>
+              <option value="8">More than 6 hours</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="quick-section symptoms-area">
+        <div class="section-head">
+          <h3>Symptoms</h3>
+          <p>Tap any that apply.</p>
+        </div>
+
+        <div class="symptom-row">
+          <button type="button" class="symptom" data-value="nausea">Nausea</button>
+          <button type="button" class="symptom" data-value="aura">Aura</button>
+          <button type="button" class="symptom" data-value="light sensitivity">Light</button>
+          <button type="button" class="symptom" data-value="sound sensitivity">Sound</button>
+          <button type="button" class="symptom" data-value="vomiting">Vomiting</button>
+        </div>
+      </section>
+
+      <details class="optional-box">
+        <summary>More details</summary>
+
+        <div class="quick-grid optional-grid">
+
+          <div class="field">
+            <label>Frequency this month</label>
+            <input type="number" name="frequency_per_month" min="0" max="30" value="3">
+          </div>
+
+          <div class="field">
+            <label>Family history</label>
+            <select name="family_history">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Food trigger</label>
+            <select name="food_trigger">
+              <option value="">None</option>
+              <option value="caffeine">Caffeine</option>
+              <option value="chocolate">Chocolate</option>
+              <option value="cheese">Cheese</option>
+              <option value="msg">MSG</option>
+              <option value="alcohol">Alcohol</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Short note</label>
+            <input name="triggers" placeholder="Example: skipped lunch, bright screen">
+          </div>
+
+        </div>
+      </details>
+
+      <button class="main-action" type="submit">
+        Generate insight
+        <span>→</span>
+      </button>
+
+    </form>
+
+    <p class="safe-text">⚠️ {{ disclaimer }}</p>
+
+  </main>
+
+  <script>
+    const painInputs = document.querySelectorAll('input[name="pain_pick"]');
+    const headacheField = document.getElementById("headacheField");
+    const intensityField = document.getElementById("intensityField");
+
+    painInputs.forEach(input => {
+      input.addEventListener("change", () => {
+        headacheField.value = input.dataset.headache;
+        intensityField.value = input.dataset.intensity;
+      });
+    });
+
+    const symptomButtons = document.querySelectorAll(".symptom");
+    const symptomsField = document.getElementById("symptomsField");
+    const selectedSymptoms = new Set();
+
+    symptomButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const value = button.dataset.value;
+
+        if (selectedSymptoms.has(value)) {
+          selectedSymptoms.delete(value);
+          button.classList.remove("selected");
+        } else {
+          selectedSymptoms.add(value);
+          button.classList.add("selected");
+        }
+
+        symptomsField.value = Array.from(selectedSymptoms).join(", ");
+      });
+    });
+  </script>
+
+</body>
+</html>

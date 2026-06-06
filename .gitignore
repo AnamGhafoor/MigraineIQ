@@ -1,0 +1,15 @@
+.venv_web/
+*.db
+*.joblib
+*.h5
+*.keras
+*.npy
+.env
+MigraineIQ_GitHub.zip
+# Extra project cleanup
+data/raw/
+data/processed/*.csv
+src/__pycache__/
+app/__pycache__/
+*.pyc
+app/lab 1.py
